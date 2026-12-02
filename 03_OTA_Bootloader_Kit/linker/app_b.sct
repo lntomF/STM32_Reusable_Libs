@@ -1,0 +1,13 @@
+; ==================== Linker/app_b.sct ====================
+LR_IROM1 0x08040200 0x0001FE00  {    ; Slot B (Sector 6: 128KB 扣除 512B Header，最大代码 0x1FE00)
+  ER_IROM1 0x08040200 0x0001FE00  {
+    *.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+    .ANY (+XO)
+  }
+  ; 总 SRAM 为 128 KB (0x20000000, 0x00020000)；顶部预留 16B (0x2001FFF0) 给软复位邮箱
+  RW_IRAM1 0x20000000 0x0001FFF0  {
+    .ANY (+RW +ZI)
+  }
+}
